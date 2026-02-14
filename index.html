@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentino 2k26</title>
+<style>
+body {
+  margin:0;
+  padding:0;
+  background-color:#ffd6eb;
+  font-family: Comic Sans MS, cursive;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Contenitori centrati */
+.container {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:75%;
+}
+
+/* Prima pagina */
+h1 { font-size:60px; color:#ff1493; }
+h2 { font-size:40px; color:#ff69b4; }
+
+/* Seconda pagina */
+.text { font-size:24px; color:#ff1493; line-height:1.6; margin-bottom:20px; }
+
+/* Bottone +++ */
+.next {
+  position:fixed;
+  bottom:20px;
+  right:30px;
+  font-size:30px;
+  color:#ff1493;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* Bottone musica */
+.btnMusica {
+  margin-top:20px;
+  font-size:24px;
+  padding:10px 20px;
+  background-color:#ff69b4;
+  border:none;
+  color:white;
+  cursor:pointer;
+  border-radius:10px;
+}
+
+/* Bottone musica seconda pagina */
+.btnMusica2 {
+  font-size:24px;
+  padding:10px 20px;
+  background-color:#ff69b4;
+  border:none;
+  color:white;
+  cursor:pointer;
+  border-radius:10px;
+  margin-top:20px;
+}
+
+/* Nascondi elementi */
+.hidden { display:none; }
+
+/* Cuori animati */
+.heart {
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  color:#ff69b4;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float {
+  from {transform:translateY(0); opacity:1;}
+  to {transform:translateY(-110vh); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Prima schermata -->
+<div id="page1" class="container">
+  <h1>San Valentino 2k26!!</h1>
+  <h2>ti amo gay</h2>
+  <button class="btnMusica" onclick="avviaMusica()">clicca tumore &lt;3</button>
+</div>
+
+<!-- Seconda schermata -->
+<div id="page2" class="container hidden">
+  <div class="text">
+    frocio, ti amo rincoglionito disadattato GAY, non sono tipica a fare ste robe ma spero ti piaccia, io voglio stare con te ritardato (ormai da mesi ma vabbè aspettiamo san valentino!!!).<br><br>
+    mi è così strano fare ste robe per UNA RELAZIONE (cioè vagnu traumatizzata dal 2021 dai) ma comunque, sei importante per me tumore e non ne hai idea quanto, odio quando a volte pensi che io non ci tenga a te perché non è vero.., ti amo infinitamente gay 🤎
+  </div>
+  <button class="btnMusica2" onclick="avviaMusica()"></button>
+</div>
+
+<!-- Bottone +++ -->
+<div class="next" onclick="cambiaPagina()">+++!</div>
+
+<!-- Audio -->
+<audio id="musica" loop>
+  <source src="GEMITAIZ - La Ballata Del Dubbio Pt. 4 (FINAL ACT).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Cambia schermata
+function cambiaPagina() {
+  document.getElementById('page1').classList.add('hidden');
+  document.getElementById('page2').classList.remove('hidden');
+}
+
+// Funzione per avviare musica
+function avviaMusica() {
+  var audio = document.getElementById('musica');
+  audio.play().catch(function(err){
+    alert('Errore: controlla che il file "gemitaiz.mp3" sia nella stessa cartella.');
+  });
+}
+
+// Cuori animati
+function creaCuore() {
+  var c = document.createElement('div');
+  c.className = 'heart';
+  c.innerHTML = '💗';
+  c.style.left = Math.random() * 100 + 'vw';
+  document.body.appendChild(c);
+  setTimeout(function(){ c.remove(); }, 6000);
+}
+
+// Lancia cuori ogni 300ms
+setInterval(creaCuore, 300);
+</script>
+
+</body>
+</html>

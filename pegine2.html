@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messaggio 💗</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffd6eb;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.text {
+    width: 70%;
+    font-size: 24px;
+    color: #ff1493;
+    line-height: 1.6;
+    text-shadow: 1px 1px white;
+}
+
+.heart {
+    position: fixed;
+    color: #ff69b4;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="text">
+frocio, ti amo rincoglionito disadattato GAY, non sono tipica a fare ste robe ma spero ti piaccia, io voglio stare con te ritardato (ormai da mesi ma vabbè aspettiamo san valentino!!!).<br><br>
+mi è così strano fare ste robe per UNA RELAZIONE (cioè vagnu traumatizzata dal 2021 dai) ma comunque, sei importante per me tumore e non ne hai idea quanto, odio quando a volte pensi che io non ci tenga a te perché non è vero.., ti amo infinitamente gay 🤎
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
